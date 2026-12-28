@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple toolkit to help small businesses create marketing copy and customer outreach messages.">
+  <title>BizPilot — Small Business Toolkit</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="BizPilot home"><span class="brand-mark">B</span> BizPilot</a>
+    <span class="header-note">A practical toolkit for small businesses</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">YOUR BUSINESS, MOVING FORWARD</p>
+      <h1>Good ideas deserve<br><span>great execution.</span></h1>
+      <p class="hero-copy">Create a first draft of your marketing content or customer messages in minutes.</p>
+    </section>
+
+    <section class="workspace" aria-label="Business content tools">
+      <div class="tabs" role="tablist" aria-label="Choose a tool">
+        <button class="tab active" id="marketing-tab" role="tab" aria-selected="true" aria-controls="marketing-panel">Marketing copy</button>
+        <button class="tab" id="outreach-tab" role="tab" aria-selected="false" aria-controls="outreach-panel">Customer outreach</button>
+      </div>
+
+      <section id="marketing-panel" class="panel" role="tabpanel" aria-labelledby="marketing-tab">
+        <div class="panel-heading">
+          <div><p class="eyebrow">TOOL 01</p><h2>Marketing copy starter</h2></div>
+          <p>Build a caption or short promotion for your business.</p>
+        </div>
+        <form id="marketing-form" class="tool-form">
+          <label>What does your business sell or do?
+            <input id="business" name="business" required maxlength="80" placeholder="e.g. handmade jewelry, fitness coaching">
+          </label>
+          <label>What are you promoting?
+            <input id="offer" name="offer" required maxlength="100" placeholder="e.g. custom name necklaces">
+          </label>
+          <label>Choose a tone
+            <select id="tone" name="tone">
+              <option value="friendly">Friendly</option>
+              <option value="professional">Professional</option>
+              <option value="premium">Premium</option>
+              <option value="playful">Playful</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Generate draft <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="result-wrap" id="marketing-result-wrap" hidden>
+          <div class="result-top"><h3>Your draft</h3><button class="text-button" type="button" data-copy="marketing-result">Copy text</button></div>
+          <div class="result" id="marketing-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="outreach-panel" class="panel" role="tabpanel" aria-labelledby="outreach-tab" hidden>
+        <div class="panel-heading">
+          <div><p class="eyebrow">TOOL 02</p><h2>Customer outreach starter</h2></div>
+          <p>Write a polite first message to a potential customer.</p>
+        </div>
+        <form id="outreach-form" class="tool-form">
+          <label>Customer or business name (optional)
+            <input id="customer" name="customer" maxlength="60" placeholder="e.g. Jordan">
+          </label>
+          <label>What are you reaching out about?
+            <input id="reason" name="reason" required maxlength="120" placeholder="e.g. a custom order or a service offer">
+          </label>
+          <label>Preferred channel
+            <select id="channel" name="channel">
+              <option value="email">Email</option>
+              <option value="Instagram DM">Instagram DM</option>
+              <option value="text message">Text message</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Create message <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="result-wrap" id="outreach-result-wrap" hidden>
+          <div class="result-top"><h3>Your message</h3><button class="text-button" type="button" data-copy="outreach-result">Copy text</button></div>
+          <div class="result" id="outreach-result" aria-live="polite"></div>
+        </div>
+      </section>
+    </section>
+    <p class="disclaimer">BizPilot currently creates editable starter drafts using built-in templates. Review and personalize every result before sending or publishing.</p>
+  </main>
+  <footer><span>BizPilot</span><span>Built to help small businesses take the next step.</span></footer>
+</body>
+</html>
